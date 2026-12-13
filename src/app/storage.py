@@ -8,7 +8,7 @@
 
 from datetime import UTC, datetime
 
-from app.models import Item, ItemCreate
+from app.models import Item, ItemCreate, ItemUpdate
 
 
 class ItemStorage:
@@ -36,5 +36,13 @@ class ItemStorage:
         self._items.clear()
         self._next_id = 1
 
-
+    def update(self, item_id: int, payload: ItemUpdate) -> Item | None:
+        """Міняє лише передані поля. Повертає None, якщо запису немає."""
+        item = self._items.get(item_id)
+        if item is None:
+            return None
+        updated = item.model_copy(update=payload.model_dump(exclude_unset=True))
+        self._items[item_id] = updated
+        return updated
+    
 storage = ItemStorage()
