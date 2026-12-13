@@ -37,7 +37,7 @@ def get_item(item_id: int) -> Item:
         raise HTTPException(status_code=404, detail="Запис не знайдено")
     return item
 
-@app.update("/items/{item_id}", response_model=Item)
+@app.patch("/items/{item_id}", response_model=Item)
 def update_item(item_id: int, payload: ItemUpdate) -> Item:
     item = storage.update(item_id, payload)
     if item is None:
