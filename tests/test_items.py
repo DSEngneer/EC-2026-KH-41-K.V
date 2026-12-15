@@ -15,12 +15,11 @@ def test_created_item_is_readable_back():
 
     assert client.get("/items").json() != []
     assert client.get(f"/items/{item_id}").json()["title"] == "Перший запис"
-    
+
+
 def test_patch_changes_only_sent_fields():
     storage.clear()
-    created = client.post(
-        "/items", json={"title": "Лекція, А101", "description": "Потік 1"}
-    ).json()
+    created = client.post("/items", json={"title": "Лекція, А101", "description": "Потік 1"}).json()
 
     response = client.patch(f"/items/{created['id']}", json={"status": "done"})
 

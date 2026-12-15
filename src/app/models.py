@@ -22,6 +22,7 @@ class Item(ItemCreate):
     id: int
     created_at: datetime
 
+
 class ItemUpdate(BaseModel):
     title: str | None = Field(default=None, min_length=1, max_length=200)
     description: str | None = None
