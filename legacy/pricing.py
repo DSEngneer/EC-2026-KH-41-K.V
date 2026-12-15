@@ -11,12 +11,12 @@ BULK_DISCOUNT = 0.05
 MEDIUM_ORDER_THRESHOLD = 500
 LARGE_ORDER_THRESHOLD = 1000
 
-REGULAR_MEDIUM_DISCOUNT = 0.05
-REGULAR_LARGE_DISCOUNT = 0.1
-VIP_MEDIUM_DISCOUNT = 0.1
-VIP_LARGE_DISCOUNT = 0.15
-STAFF_MEDIUM_DISCOUNT = 0.15
-STAFF_LARGE_DISCOUNT = 0.2
+# (Щоб не розписувати різні типи клієнтів, а так правила ті ж самі).
+CUSTOMER_DISCOUNTS = {
+    "regular": (0.05, 0.1),
+    "vip": (0.1, 0.15),
+    "staff": (0.15, 0.2),
+}
 
 WELCOME_DISCOUNT = 0.05
 SPRING_MIN_TOTAL = 300
@@ -28,52 +28,54 @@ INTERNATIONAL_DELIVERY_COST = 150
 INTERNATIONAL_DELIVERY_COST_ABOVE_THRESHOLD = 100
 
 
-def calculate_order_total(items, customer_type, promo_code, region):
+def _items_subtotal(items):
     total = 0
     for item in items:
-        if item["quantity"] > 0:
-            if item["price"] > 0:
-                line = item["price"] * item["quantity"]
-                if item["quantity"] >= BULK_QUANTITY:
-                    line = line - line * BULK_DISCOUNT
-                total = total + line
+        if item["quantity"] <= 0 or item["price"] <= 0:
+            continue
+        line = item["price"] * item["quantity"]
+        if item["quantity"] >= BULK_QUANTITY:
+            line = line - line * BULK_DISCOUNT
+        total = total + line
+    return total
 
-    if customer_type == "regular":
-        if total > LARGE_ORDER_THRESHOLD:
-            total = total - total * REGULAR_LARGE_DISCOUNT
-        elif total > REGULAR_LARGE_DISCOUNT:
-            total = total - total * REGULAR_MEDIUM_DISCOUNT
-    elif customer_type == "vip":
-        if total > LARGE_ORDER_THRESHOLD:
-            total = total - total * VIP_LARGE_DISCOUNT
-        elif total > MEDIUM_ORDER_THRESHOLD:
-            total = total - total * VIP_MEDIUM_DISCOUNT
-    elif customer_type == "staff":
-        if total > LARGE_ORDER_THRESHOLD:
-            total = total - total * STAFF_LARGE_DISCOUNT
-        elif total > MEDIUM_ORDER_THRESHOLD:
-            total = total - total * STAFF_MEDIUM_DISCOUNT
 
+def _apply_customer_discount(total, customer_type):
+    rates = CUSTOMER_DISCOUNTS.get(customer_type)
+    if rates is None:
+        return total
+    medium_rate, large_rate = rates
+    if total > LARGE_ORDER_THRESHOLD:
+        return total - total * large_rate
+    if total > MEDIUM_ORDER_THRESHOLD:
+        return total - total * medium_rate
+    return total
+
+
+def _apply_promo(total, promo_code):
     if promo_code == "WELCOME":
-        total = total - total * WELCOME_DISCOUNT
-    if promo_code == "SPRING":
-        if total > SPRING_MIN_TOTAL:
-            total = total - SPRING_DISCOUNT
+        return total - total * WELCOME_DISCOUNT
+    if promo_code == "SPRING" and total > SPRING_MIN_TOTAL:
+        return total - SPRING_DISCOUNT
+    return total
 
+
+def _delivery_cost(total, region):
     if region == "local":
-        delivery = 0
-    elif region == "national":
-        if total > FREE_DELIVERY_THRESHOLD:
-            delivery = 0
-        else:
-            delivery = NATIONAL_DELIVERY_COST
-    else:
-        if total > FREE_DELIVERY_THRESHOLD:
-            delivery = INTERNATIONAL_DELIVERY_COST_ABOVE_THRESHOLD
-        else:
-            delivery = INTERNATIONAL_DELIVERY_COST
+        return 0
+    is_free = total > FREE_DELIVERY_THRESHOLD
+    if region == "national":
+        return 0 if is_free else NATIONAL_DELIVERY_COST
+    if is_free:
+        return INTERNATIONAL_DELIVERY_COST_ABOVE_THRESHOLD
+    return INTERNATIONAL_DELIVERY_COST
 
-    total = total + delivery
+
+def calculate_order_total(items, customer_type, promo_code, region):
+    total = _items_subtotal(items)
+    total = _apply_customer_discount(total, customer_type)
+    total = _apply_promo(total, promo_code)
+    total = total + _delivery_cost(total, region)
     if total < 0:
         total = 0
     return round(total, 2)
