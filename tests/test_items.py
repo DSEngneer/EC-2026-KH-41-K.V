@@ -49,3 +49,24 @@ def test_patch_unknown_id_returns_404():
     response = client.patch("/items/999", json={"status": "done"})
 
     assert response.status_code == 404
+
+
+def test_delete_removes_item_from_list():
+    storage.clear()
+    item_id = client.post("/items", json={"title": "Помилковий запит"}).json()["id"]
+
+    response = client.delete(f"/items/{item_id}")
+
+    assert response.status_code == 204
+    assert client.get("/items").json() == []
+    assert client.get(f"/items/{item_id}").status_code == 404
+
+
+def test_repeated_delete_returns_404():
+    storage.clear()
+    item_id = client.post("/items", json={"title": "Помилковий запит"}).json()["id"]
+    client.delete(f"/items/{item_id}")
+
+    response = client.delete(f"/items/{item_id}")
+
+    assert response.status_code == 404

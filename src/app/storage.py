@@ -45,5 +45,9 @@ class ItemStorage:
         self._items[item_id] = updated
         return updated
 
+    def delete(self, item_id: int) -> bool:
+        """Видаляє запис. Повертає False, якщо запису з таким номером немає."""
+        return self._items.pop(item_id, None) is not None
+
 
 storage = ItemStorage()
