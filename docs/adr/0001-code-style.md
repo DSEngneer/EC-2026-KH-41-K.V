@@ -2,7 +2,7 @@
 
 ## Статус
 
-Прийнято, https://github.com/DSEngneer/EC-2026-KH-41-K.V
+Прийнято, [#13](https://github.com/DSEngneer/EC-2026-KH-41-K.V/pull/13)
 
 ## Контекст
 
