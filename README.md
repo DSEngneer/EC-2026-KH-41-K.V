@@ -23,7 +23,7 @@ make run
 # Запуск з релізу
 
 ```bash
-docker run --rm -p 8000:8000 -e APP_ENV=production ghcr.io/dsengneer/ec-2026-kh-41-k.v:v0.1.1
+docker run --rm -p 8000:8000 ghcr.io/dsengneer/ec-2026-kh-41-kuderchuk:v0.1.0
 ```
 
 # Конфігурація
