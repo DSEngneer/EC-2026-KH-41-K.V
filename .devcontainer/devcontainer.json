@@ -1,6 +1,6 @@
 {
   "name": "Стартовий сервіс курсу",
-  "build": { "dockerfile": "Dockerfile" },
+    "build": { "dockerfile": "Dockerfile" },
     "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": {} },
   "postCreateCommand": "command -v make >/dev/null || (sudo apt-get update && sudo apt-get install -y make); make install",
   "forwardPorts": [8000],
