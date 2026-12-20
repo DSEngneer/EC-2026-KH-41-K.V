@@ -66,8 +66,10 @@ jobs:
       - name: Тести зі звітом покриття
         env:
           PYTEST_ADDOPTS: "--cov=app --cov=legacy --cov-report=html"
-          name: Образ
         run: make test
+
+      - name: Образ
+        run: make build
 
       - name: Зберегти звіт покриття
         uses: actions/upload-artifact@v7
