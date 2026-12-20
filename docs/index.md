@@ -6,3 +6,4 @@
 - [Відкат релізу](rollback.md), як повернути попередню версію
 - [ADR 0003](adr/0003-description-length-limit.md), чому межа на опис саме 2000 символів 
 - [Безпека](security.md), модель загроз і розбір витоку
+- [Onboarding](onboarding.md), звіти про проходження README
