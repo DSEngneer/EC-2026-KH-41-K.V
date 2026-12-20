@@ -6,7 +6,7 @@
 
 ```bash
 date +%H:%M:%S   # 12:15:52
-docker run --rm -p 8000:8000 ghcr.io/dsengneer/ec-2026-kh-41-k.v:v0.1.1
+docker run --rm -p 8000:8000 ghcr.io/dsengneer/ec-2026-kh-41-kuderchuk:v0.1.1
 ```
 
 Контейнер завершився за кілька секунд. Останні рядки логу:
@@ -39,7 +39,7 @@ ERROR:    Application startup failed. Exiting.
 з попереднім тегом:
 
 ```bash
-docker run --rm -p 8000:8000 ghcr.io/dsengneer/ec-2026-kh-41-k.v:v0.1.0
+docker run --rm -p 8000:8000 ghcr.io/dsengneer/ec-2026-kh-41-kuderchuk:v0.1.0
 curl http://127.0.0.1:8000/health
 date +%H:%M:%S   # 12:16:48
 ```
@@ -59,7 +59,7 @@ date +%H:%M:%S   # 12:16:48
 Змінився не артефакт, а конфігурація:
 
 ```bash
-docker run --rm -p 8000:8000 -e APP_ENV=production ghcr.io/dsengneer/ec-2026-kh-41-k.v:v0.1.1
+docker run --rm -p 8000:8000 -e APP_ENV=production ghcr.io/dsengneer/ec-2026-kh-41-kuderchuk:v0.1.1
 curl http://127.0.0.1:8000/health   # {"status":"ok","version":"0.1.1"}
 ```
 
