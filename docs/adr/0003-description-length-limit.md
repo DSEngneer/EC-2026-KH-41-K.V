@@ -2,7 +2,7 @@
 
 ## Статус
 
-Accepted, 20.12.2026, https://github.com/DSEngneer/EC-2026-KH-41-Kuderchuk/pull/<N>
+Accepted, 20.12.2026, https://github.com/DSEngneer/EC-2026-KH-41-Kuderchuk/pull/39
 
 ## Контекст
 
