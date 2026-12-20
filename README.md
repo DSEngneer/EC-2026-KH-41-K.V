@@ -26,7 +26,7 @@
 git clone https://github.com/DSEngneer/EC-2026-KH-41-Kuderchuk
 cd EC-2026-KH-41-Kuderchuk
 cp .env.example .env
-echo "APP_ENV=local" >> .env
+sed -i 's/^APP_ENV=.*/APP_ENV=local/' .env
 make run
 ```
 
@@ -58,6 +58,15 @@ docker run --rm -p 8000:8000 -e APP_ENV=production ghcr.io/dsengneer/ec-2026-kh-
 curl -X POST http://127.0.0.1:8000/items \
   -H "Content-Type: application/json" \
   -d '{"title": "Аудиторія 1, семінар", "description": "Потрібен проєктор", "status": "new"}'
+```
+Список бронювань, одне бронювання і зміна статусу:
+
+```bash
+curl http://127.0.0.1:8000/items
+curl http://127.0.0.1:8000/items/1
+curl -X PATCH http://127.0.0.1:8000/items/1 \
+  -H "Content-Type: application/json" \
+  -d '{"status": "in_progress"}'
 ```
 
 ## Конфігурація
@@ -96,4 +105,4 @@ make lint
 
 - Тека [docs/](docs/): runbook, ADR, безпека, відкат
 - Сайт документації: https://dsengneer.github.io/EC-2026-KH-41-Kuderchuk/
-- [Pобоча угода з собою](CONTRIBUTING.md), [журнал змін](CHANGELOG.md), [політика безпеки](SECURITY.md)
+- [Робоча угода з собою](CONTRIBUTING.md), [журнал змін](CHANGELOG.md), [політика безпеки](SECURITY.md)
